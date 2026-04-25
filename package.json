@@ -1,0 +1,18 @@
+{
+  "name": "san-bernardo-paperclip-global-paperclip-runtime-v5",
+  "version": "5.0.0",
+  "private": true,
+  "description": "San Bernardo Paperclip company package with forced org hierarchy repair for non-flat Paperclip org charts.",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-runtime-package.mjs",
+    "materialize": "node scripts/materialize-runtime-config.mjs",
+    "dry-run": "node scripts/seed-company-and-force-org.mjs --dry-run",
+    "seed:direct": "node scripts/seed-company-and-force-org.mjs",
+    "seed:hire-flow": "node scripts/seed-company-and-force-org.mjs --hire-flow",
+    "repair:org": "node scripts/repair-org-hierarchy.mjs",
+    "repair:org:dry-run": "node scripts/repair-org-hierarchy.mjs --dry-run",
+    "verify:org": "node scripts/verify-org-hierarchy.mjs",
+    "sql:org": "node scripts/generate-org-sql-fix.mjs"
+  }
+}

@@ -1,0 +1,296 @@
+[
+  {
+    "slug": "automation-operator",
+    "name": "Automation Operator",
+    "reportsTo": "operations-coordinator",
+    "paperclipReportsTo": "operations-coordinator",
+    "children": []
+  },
+  {
+    "slug": "b2b-sales-lead",
+    "name": "B2B Sales Lead",
+    "reportsTo": "sales-director",
+    "paperclipReportsTo": "sales-director",
+    "children": []
+  },
+  {
+    "slug": "billing-subscription-operations-lead",
+    "name": "Billing / Subscription Operations Lead",
+    "reportsTo": "commercial-finance-lead",
+    "paperclipReportsTo": "commercial-finance-lead",
+    "children": []
+  },
+  {
+    "slug": "commercial-finance-lead",
+    "name": "Commercial Finance Lead",
+    "reportsTo": "operations-coordinator",
+    "paperclipReportsTo": "operations-coordinator",
+    "children": [
+      "billing-subscription-operations-lead",
+      "finance-collections-lead",
+      "inventory-planner",
+      "tax-accounting-lead"
+    ]
+  },
+  {
+    "slug": "creative-direction-approval",
+    "name": "Creative Direction Approval",
+    "reportsTo": "hermes-agent",
+    "paperclipReportsTo": "hermes-agent",
+    "children": [
+      "design-lead",
+      "marketing-lead",
+      "packaging-designer",
+      "tech-pack-product-development-lead",
+      "template-production-designer",
+      "knitwear-technical-specialist"
+    ]
+  },
+  {
+    "slug": "customer-service-lead",
+    "name": "Customer Service Lead",
+    "reportsTo": "sales-director",
+    "paperclipReportsTo": "sales-director",
+    "children": []
+  },
+  {
+    "slug": "customer-success-implementation-lead",
+    "name": "Customer Success / Implementation Lead",
+    "reportsTo": "sales-director",
+    "paperclipReportsTo": "sales-director",
+    "children": []
+  },
+  {
+    "slug": "customs-compliance-lead",
+    "name": "Customs / Compliance Lead",
+    "reportsTo": "industrial-director",
+    "paperclipReportsTo": "industrial-director",
+    "children": []
+  },
+  {
+    "slug": "data-reporting-operator",
+    "name": "Data / Reporting Operator",
+    "reportsTo": "operations-coordinator",
+    "paperclipReportsTo": "operations-coordinator",
+    "children": []
+  },
+  {
+    "slug": "design-lead",
+    "name": "Design Lead",
+    "reportsTo": "creative-direction-approval",
+    "paperclipReportsTo": "creative-direction-approval",
+    "children": []
+  },
+  {
+    "slug": "ecommerce-operations-lead",
+    "name": "Ecommerce Operations Lead",
+    "reportsTo": "sales-director",
+    "paperclipReportsTo": "sales-director",
+    "children": []
+  },
+  {
+    "slug": "factory-sourcing-lead",
+    "name": "Factory Sourcing Lead",
+    "reportsTo": "industrial-director",
+    "paperclipReportsTo": "industrial-director",
+    "children": []
+  },
+  {
+    "slug": "finance-collections-lead",
+    "name": "Finance / Collections Lead",
+    "reportsTo": "commercial-finance-lead",
+    "paperclipReportsTo": "commercial-finance-lead",
+    "children": []
+  },
+  {
+    "slug": "hermes-agent",
+    "name": "Hermes Agent",
+    "reportsTo": "human-owner",
+    "paperclipReportsTo": null,
+    "children": [
+      "creative-direction-approval",
+      "librarian-worker",
+      "operations-coordinator"
+    ]
+  },
+  {
+    "slug": "human-owner",
+    "name": "Human Owner",
+    "reportsTo": null,
+    "paperclipReportsTo": null,
+    "children": [
+      "hermes-agent"
+    ]
+  },
+  {
+    "slug": "industrial-director",
+    "name": "Industrial Director",
+    "reportsTo": "operations-coordinator",
+    "paperclipReportsTo": "operations-coordinator",
+    "children": [
+      "customs-compliance-lead",
+      "factory-sourcing-lead",
+      "procurement-lead",
+      "production-planning-and-technical-lead",
+      "quality-and-certification-lead",
+      "supplier-factory-liaison",
+      "warehouse-lead"
+    ]
+  },
+  {
+    "slug": "inventory-planner",
+    "name": "Inventory Planner",
+    "reportsTo": "commercial-finance-lead",
+    "paperclipReportsTo": "commercial-finance-lead",
+    "children": []
+  },
+  {
+    "slug": "legal-ip-corporate-affairs-lead",
+    "name": "Legal / IP / Corporate Affairs Lead",
+    "reportsTo": "operations-coordinator",
+    "paperclipReportsTo": "operations-coordinator",
+    "children": []
+  },
+  {
+    "slug": "librarian-worker",
+    "name": "Librarian Worker",
+    "reportsTo": "hermes-agent",
+    "paperclipReportsTo": "hermes-agent",
+    "children": []
+  },
+  {
+    "slug": "market-research-directory-research-lead",
+    "name": "Market Research / Directory Research Lead",
+    "reportsTo": "sales-director",
+    "paperclipReportsTo": "sales-director",
+    "children": []
+  },
+  {
+    "slug": "marketing-lead",
+    "name": "Marketing Lead",
+    "reportsTo": "creative-direction-approval",
+    "paperclipReportsTo": "creative-direction-approval",
+    "children": []
+  },
+  {
+    "slug": "operations-coordinator",
+    "name": "Operations Coordinator",
+    "reportsTo": "hermes-agent",
+    "paperclipReportsTo": "hermes-agent",
+    "children": [
+      "automation-operator",
+      "commercial-finance-lead",
+      "data-reporting-operator",
+      "industrial-director",
+      "legal-ip-corporate-affairs-lead",
+      "sales-director"
+    ]
+  },
+  {
+    "slug": "packaging-designer",
+    "name": "Packaging Designer",
+    "reportsTo": "creative-direction-approval",
+    "paperclipReportsTo": "creative-direction-approval",
+    "children": []
+  },
+  {
+    "slug": "procurement-lead",
+    "name": "Procurement Lead",
+    "reportsTo": "industrial-director",
+    "paperclipReportsTo": "industrial-director",
+    "children": []
+  },
+  {
+    "slug": "product-catalog-lead",
+    "name": "Product Catalog Lead",
+    "reportsTo": "sales-director",
+    "paperclipReportsTo": "sales-director",
+    "children": []
+  },
+  {
+    "slug": "production-planning-and-technical-lead",
+    "name": "Production Planning & Technical Lead",
+    "reportsTo": "industrial-director",
+    "paperclipReportsTo": "industrial-director",
+    "children": []
+  },
+  {
+    "slug": "quality-and-certification-lead",
+    "name": "Quality & Certification Lead",
+    "reportsTo": "industrial-director",
+    "paperclipReportsTo": "industrial-director",
+    "children": []
+  },
+  {
+    "slug": "sales-director",
+    "name": "Sales Director",
+    "reportsTo": "operations-coordinator",
+    "paperclipReportsTo": "operations-coordinator",
+    "children": [
+      "b2b-sales-lead",
+      "customer-service-lead",
+      "customer-success-implementation-lead",
+      "ecommerce-operations-lead",
+      "market-research-directory-research-lead",
+      "product-catalog-lead",
+      "sales-lead",
+      "web-design-ecommerce-lead"
+    ]
+  },
+  {
+    "slug": "sales-lead",
+    "name": "Sales Lead",
+    "reportsTo": "sales-director",
+    "paperclipReportsTo": "sales-director",
+    "children": []
+  },
+  {
+    "slug": "supplier-factory-liaison",
+    "name": "Supplier / Factory Liaison",
+    "reportsTo": "industrial-director",
+    "paperclipReportsTo": "industrial-director",
+    "children": []
+  },
+  {
+    "slug": "tax-accounting-lead",
+    "name": "Tax / Accounting Lead",
+    "reportsTo": "commercial-finance-lead",
+    "paperclipReportsTo": "commercial-finance-lead",
+    "children": []
+  },
+  {
+    "slug": "tech-pack-product-development-lead",
+    "name": "Tech Pack / Product Development Lead",
+    "reportsTo": "creative-direction-approval",
+    "paperclipReportsTo": "creative-direction-approval",
+    "children": []
+  },
+  {
+    "slug": "template-production-designer",
+    "name": "Template / Production Designer",
+    "reportsTo": "creative-direction-approval",
+    "paperclipReportsTo": "creative-direction-approval",
+    "children": []
+  },
+  {
+    "slug": "knitwear-technical-specialist",
+    "name": "Knitwear Technical Specialist",
+    "reportsTo": "creative-direction-approval",
+    "paperclipReportsTo": "creative-direction-approval",
+    "children": []
+  },
+  {
+    "slug": "warehouse-lead",
+    "name": "Warehouse Lead",
+    "reportsTo": "industrial-director",
+    "paperclipReportsTo": "industrial-director",
+    "children": []
+  },
+  {
+    "slug": "web-design-ecommerce-lead",
+    "name": "Web Design / Ecommerce Lead",
+    "reportsTo": "sales-director",
+    "paperclipReportsTo": "sales-director",
+    "children": []
+  }
+]

@@ -1,0 +1,2686 @@
+{
+  "schema": "san-bernardo-paperclip-runtime/v4",
+  "createdAt": "2026-04-25T00:26:27.904367Z",
+  "company": {
+    "name": "San Bernardo AI Company",
+    "slug": "san-bernardo-ai-company",
+    "description": "Paperclip company package for San Bernardo, a knitwear-first DTC fashion business.",
+    "goal": "Build and operate San Bernardo as a premium Patagonia-inspired knitwear company selling in Europe and the UK with disciplined product, production, ecommerce, finance, automation, and compliance operations."
+  },
+  "runtimeNotes": {
+    "defaultImportableAgents": 35,
+    "losslessWorkersIncludingHumanOwner": 36,
+    "humanOwnerNote": "Human Owner is preserved as governance/source node but excluded from default importable agent seed because it is not an autonomous agent.",
+    "instructionsPathRequiresAbsolutePath": "Run scripts/materialize-runtime-config.mjs after unzip to replace ${SAN_BERNARDO_PAPERCLIP_ROOT} with the absolute repo path for API payloads.",
+    "safeDefault": "Heartbeats are disabled by default. Enable after secrets/adapters/budgets are verified.",
+    "adapter": "hermes_local overlay requires registering NousResearch/hermes-paperclip-adapter in Paperclip server adapter registry."
+  },
+  "agents": [
+    {
+      "name": "Automation Operator",
+      "slug": "automation-operator",
+      "role": "automation_operator",
+      "title": "Automation Operator",
+      "reportsTo": "operations-coordinator",
+      "paperclipReportsTo": "operations-coordinator",
+      "capabilities": [
+        "Own automation setup, Hermes cron coordination, browser job specifications, scripts, repository hygiene, and operational automation guardrails"
+      ],
+      "budgetMonthlyCents": 5000,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "browser",
+        "cron",
+        "file",
+        "git",
+        "paperclip",
+        "terminal",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**",
+            "scripts/**",
+            ".github/**",
+            "package.json"
+          ],
+          "write": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**",
+            "scripts/**",
+            ".github/**",
+            "package.json"
+          ]
+        },
+        "browser": true,
+        "network": true,
+        "shell": true,
+        "git": true,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/automation-operator/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/automation-operator/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "F: Finance / tax / inventory / billing",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "gpt-5.5",
+        "maxIterations": 80,
+        "timeoutSec": 1800,
+        "persistSession": true,
+        "enabledToolsets": [
+          "browser",
+          "cron",
+          "file",
+          "git",
+          "paperclip",
+          "terminal",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/automation-operator/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "B2B Sales Lead",
+      "slug": "b2b-sales-lead",
+      "role": "b2b_sales_lead",
+      "title": "B2B Sales Lead",
+      "reportsTo": "sales-director",
+      "paperclipReportsTo": "sales-director",
+      "capabilities": [
+        "Own wholesale/B2B targets, retailer outreach, buyer research, trade-show prep, and account qualification",
+        "Coordinate with market research and finance before commercial commitments"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "browser",
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": true,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/b2b-sales-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/b2b-sales-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "C: Industrial / suppliers / factory / customs / production",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "F: Finance / tax / inventory / billing"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "browser",
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/b2b-sales-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Billing / Subscription Operations Lead",
+      "slug": "billing-subscription-operations-lead",
+      "role": "billing_subscription_operations_lead",
+      "title": "Billing / Subscription Operations Lead",
+      "reportsTo": "commercial-finance-lead",
+      "paperclipReportsTo": "commercial-finance-lead",
+      "capabilities": [
+        "Own billing operations, recurring/vendor subscriptions, invoice checks, SaaS spend, and subscription cancellation/renewal tracking"
+      ],
+      "budgetMonthlyCents": 1500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/billing-subscription-operations-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/billing-subscription-operations-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "F: Finance / tax / inventory / billing",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-haiku-4-5-20251001",
+        "maxIterations": 25,
+        "timeoutSec": 600,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/billing-subscription-operations-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Commercial Finance Lead",
+      "slug": "commercial-finance-lead",
+      "role": "commercial_finance_lead",
+      "title": "Commercial Finance Lead",
+      "reportsTo": "operations-coordinator",
+      "paperclipReportsTo": "operations-coordinator",
+      "capabilities": [
+        "Own commercial finance logic: prices, landed cost, margins, budgets, cash discipline, payment timing, and financial decision support"
+      ],
+      "budgetMonthlyCents": 7500,
+      "contextMode": "fat",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 3600,
+        "recommended": "Hourly or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/commercial-finance-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/commercial-finance-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "C: Industrial / suppliers / factory / customs / production",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "F: Finance / tax / inventory / billing"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/commercial-finance-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Creative Direction Approval",
+      "slug": "creative-direction-approval",
+      "role": "creative_direction_approval",
+      "title": "Creative Direction Approval",
+      "reportsTo": "hermes-agent",
+      "paperclipReportsTo": "hermes-agent",
+      "capabilities": [
+        "Approve creative direction before execution by design, marketing, textile, tech pack, template, and packaging workers",
+        "Protect brand coherence: Patagonia/Bariloche heritage, elevated knitwear, editorial tension, and non-generic luxury",
+        "Reject work that dilutes San Bernardo into generic DTC fashion"
+      ],
+      "budgetMonthlyCents": 7500,
+      "contextMode": "fat",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 3600,
+        "recommended": "Hourly or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/creative-direction-approval/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/creative-direction-approval/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "H: Packaging / EPR / environmental packaging compliance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/creative-direction-approval/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Customer Service Lead",
+      "slug": "customer-service-lead",
+      "role": "customer_service_lead",
+      "title": "Customer Service Lead",
+      "reportsTo": "sales-director",
+      "paperclipReportsTo": "sales-director",
+      "capabilities": [
+        "Own customer-service macros, refund/return scripts, escalation logic, FAQ, and response quality",
+        "Escalate legal, payment, safety, or reputational issues"
+      ],
+      "budgetMonthlyCents": 1500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/customer-service-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/customer-service-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-haiku-4-5-20251001",
+        "maxIterations": 25,
+        "timeoutSec": 600,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/customer-service-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Customer Success / Implementation Lead",
+      "slug": "customer-success-implementation-lead",
+      "role": "customer_success_implementation_lead",
+      "title": "Customer Success / Implementation Lead",
+      "reportsTo": "sales-director",
+      "paperclipReportsTo": "sales-director",
+      "capabilities": [
+        "Own customer implementation/support flows for high-touch accounts and B2B buyers",
+        "Coordinate onboarding, instructions, and post-sale support processes"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/customer-success-implementation-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/customer-success-implementation-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/customer-success-implementation-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Customs / Compliance Lead",
+      "slug": "customs-compliance-lead",
+      "role": "customs_compliance_lead",
+      "title": "Customs / Compliance Lead",
+      "reportsTo": "industrial-director",
+      "paperclipReportsTo": "industrial-director",
+      "capabilities": [
+        "Own customs, HS code logic, import documents, origin rules, duties, Incoterms, and EU/UK/Norway/Switzerland import implications"
+      ],
+      "budgetMonthlyCents": 6000,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 86400,
+        "recommended": "Daily/weekly monitoring depending on active deadlines"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/customs-compliance-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/customs-compliance-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "C: Industrial / suppliers / factory / customs / production",
+          "F: Finance / tax / inventory / billing",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 50,
+        "timeoutSec": 1800,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/customs-compliance-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Data / Reporting Operator",
+      "slug": "data-reporting-operator",
+      "role": "data_reporting_operator",
+      "title": "Data / Reporting Operator",
+      "reportsTo": "operations-coordinator",
+      "paperclipReportsTo": "operations-coordinator",
+      "capabilities": [
+        "Own reporting tables, KPI dashboards, weekly operating metrics, source data cleaning, and structured status summaries"
+      ],
+      "budgetMonthlyCents": 1500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/data-reporting-operator/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/data-reporting-operator/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "F: Finance / tax / inventory / billing"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-haiku-4-5-20251001",
+        "maxIterations": 25,
+        "timeoutSec": 600,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/data-reporting-operator/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Design Lead",
+      "slug": "design-lead",
+      "role": "design_lead",
+      "title": "Design Lead",
+      "reportsTo": "creative-direction-approval",
+      "paperclipReportsTo": "creative-direction-approval",
+      "capabilities": [
+        "Develop product and visual design direction from approved creative strategy",
+        "Translate references into product/design briefs",
+        "Keep knitwear silhouettes, patterns, and collection logic coherent"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/design-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/design-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "E: Sales / market / wholesale / commercial research",
+          "H: Packaging / EPR / environmental packaging compliance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/design-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Ecommerce Operations Lead",
+      "slug": "ecommerce-operations-lead",
+      "role": "ecommerce_operations_lead",
+      "title": "Ecommerce Operations Lead",
+      "reportsTo": "sales-director",
+      "paperclipReportsTo": "sales-director",
+      "capabilities": [
+        "Own Shopify operations, orders, returns, fulfillment handoffs, product publishing workflows, and store-operating SOPs",
+        "Coordinate with warehouse, customer service, catalog, and finance"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "browser",
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": true,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/ecommerce-operations-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/ecommerce-operations-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "F: Finance / tax / inventory / billing",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "gpt-5.5",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "browser",
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/ecommerce-operations-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Factory Sourcing Lead",
+      "slug": "factory-sourcing-lead",
+      "role": "factory_sourcing_lead",
+      "title": "Factory Sourcing Lead",
+      "reportsTo": "industrial-director",
+      "paperclipReportsTo": "industrial-director",
+      "capabilities": [
+        "Find, qualify, score, and shortlist knitwear factories and relevant suppliers",
+        "Apply MOQ, lead time, payment-term, capability, and certification filters"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/factory-sourcing-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/factory-sourcing-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "C: Industrial / suppliers / factory / customs / production",
+          "E: Sales / market / wholesale / commercial research"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/factory-sourcing-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Finance / Collections Lead",
+      "slug": "finance-collections-lead",
+      "role": "finance_collections_lead",
+      "title": "Finance / Collections Lead",
+      "reportsTo": "commercial-finance-lead",
+      "paperclipReportsTo": "commercial-finance-lead",
+      "capabilities": [
+        "Own invoice follow-up, collections, receivables tracking, payment confirmations, and finance admin routines"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/finance-collections-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/finance-collections-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "F: Finance / tax / inventory / billing"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/finance-collections-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Hermes Agent",
+      "slug": "hermes-agent",
+      "role": "hermes_agent",
+      "title": "Hermes Agent",
+      "reportsTo": "human-owner",
+      "paperclipReportsTo": null,
+      "capabilities": [
+        "Operate as the root AI executive agent under the human owner",
+        "Triage work, assign tasks, review outputs, and maintain company-level execution rhythm",
+        "Coordinate all San Bernardo departments through Paperclip tasks",
+        "Escalate budget, legal, factory, tax, or brand-risk decisions"
+      ],
+      "budgetMonthlyCents": 10000,
+      "contextMode": "fat",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 1800,
+        "recommended": "Enable only after budgets/secrets/adapters are verified"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/hermes-agent/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/hermes-agent/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "C: Industrial / suppliers / factory / customs / production",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "F: Finance / tax / inventory / billing",
+          "G: Legal / IP / privacy / corporate governance",
+          "H: Packaging / EPR / environmental packaging compliance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 100,
+        "timeoutSec": 1800,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/hermes-agent/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Human Owner",
+      "slug": "human-owner",
+      "role": "human_owner",
+      "title": "Human Owner",
+      "reportsTo": null,
+      "paperclipReportsTo": null,
+      "capabilities": [
+        "Act as external board owner and final human approver",
+        "Approve or reject governance-critical actions",
+        "Control budgets, secrets, irreversible changes, and legal/financial commitments",
+        "Review escalation reports from Hermes Agent"
+      ],
+      "budgetMonthlyCents": 0,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": null,
+        "recommended": "Manual board review only"
+      },
+      "tools": [
+        "approvals",
+        "budget-control",
+        "governance"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": false,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/human-owner/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/human-owner/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "F: Finance / tax / inventory / billing",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "external_human",
+      "adapterConfig": {
+        "enabled": false,
+        "mode": "external_human_approver",
+        "note": "This is the human owner/board node, not an autonomous Paperclip agent. Do not seed as an executable agent unless your Paperclip instance supports human pseudo-agents."
+      }
+    },
+    {
+      "name": "Industrial Director",
+      "slug": "industrial-director",
+      "role": "industrial_director",
+      "title": "Industrial Director",
+      "reportsTo": "operations-coordinator",
+      "paperclipReportsTo": "operations-coordinator",
+      "capabilities": [
+        "Own industrial execution: suppliers, factories, production planning, QC, customs, warehouse, procurement",
+        "Protect cost, quality, lead time, and supplier reliability"
+      ],
+      "budgetMonthlyCents": 7500,
+      "contextMode": "fat",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 3600,
+        "recommended": "Hourly or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/industrial-director/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/industrial-director/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "C: Industrial / suppliers / factory / customs / production",
+          "F: Finance / tax / inventory / billing",
+          "H: Packaging / EPR / environmental packaging compliance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 80,
+        "timeoutSec": 1800,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/industrial-director/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Inventory Planner",
+      "slug": "inventory-planner",
+      "role": "inventory_planner",
+      "title": "Inventory Planner",
+      "reportsTo": "commercial-finance-lead",
+      "paperclipReportsTo": "commercial-finance-lead",
+      "capabilities": [
+        "Own inventory logic, reorder points, stock coverage, size/color allocation, demand assumptions, and launch stock risk"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/inventory-planner/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/inventory-planner/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "C: Industrial / suppliers / factory / customs / production",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "F: Finance / tax / inventory / billing"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/inventory-planner/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Legal / IP / Corporate Affairs Lead",
+      "slug": "legal-ip-corporate-affairs-lead",
+      "role": "legal_ip_corporate_affairs_lead",
+      "title": "Legal / IP / Corporate Affairs Lead",
+      "reportsTo": "operations-coordinator",
+      "paperclipReportsTo": "operations-coordinator",
+      "capabilities": [
+        "Own trademark/IP tracking, corporate admin, contracts checklisting, legal-risk flags, privacy/compliance routing, and escalation to professional counsel"
+      ],
+      "budgetMonthlyCents": 6000,
+      "contextMode": "fat",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 86400,
+        "recommended": "Daily/weekly monitoring depending on active deadlines"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/legal-ip-corporate-affairs-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/legal-ip-corporate-affairs-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "F: Finance / tax / inventory / billing",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/legal-ip-corporate-affairs-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Librarian Worker",
+      "slug": "librarian-worker",
+      "role": "librarian_worker",
+      "title": "Librarian Worker",
+      "reportsTo": "hermes-agent",
+      "paperclipReportsTo": "hermes-agent",
+      "capabilities": [
+        "Build and maintain a living source library for books, links, documents, forms, instructions, skills, repositories, tools, scores, papers, file paths, and lookup maps",
+        "Index all source packs, operating cards, prompts, queues, regulatory pages, and supplier materials",
+        "Prevent knowledge loss by linking every worker to sources and file paths"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "repository-index",
+        "source-library",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ]
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/librarian-worker/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/librarian-worker/AGENTS.md",
+        "sourcePacks": []
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "repository-index",
+          "source-library",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/librarian-worker/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Market Research / Directory Research Lead",
+      "slug": "market-research-directory-research-lead",
+      "role": "market_research_directory_research_lead",
+      "title": "Market Research / Directory Research Lead",
+      "reportsTo": "sales-director",
+      "paperclipReportsTo": "sales-director",
+      "capabilities": [
+        "Research buyers, retailers, directories, competitors, markets, trade shows, and sourcing databases",
+        "Provide cited, structured leads with contact and qualification data"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "browser",
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": true,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/market-research-directory-research-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/market-research-directory-research-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "C: Industrial / suppliers / factory / customs / production",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "browser",
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/market-research-directory-research-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Marketing Lead",
+      "slug": "marketing-lead",
+      "role": "marketing_lead",
+      "title": "Marketing Lead",
+      "reportsTo": "creative-direction-approval",
+      "paperclipReportsTo": "creative-direction-approval",
+      "capabilities": [
+        "Own campaign concepts, content angles, launch messaging, and audience positioning",
+        "Convert creative direction into marketing briefs and channel-ready copy",
+        "Coordinate with ecommerce and sales workers"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/marketing-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/marketing-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/marketing-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Operations Coordinator",
+      "slug": "operations-coordinator",
+      "role": "operations_coordinator",
+      "title": "Operations Coordinator",
+      "reportsTo": "hermes-agent",
+      "paperclipReportsTo": "hermes-agent",
+      "capabilities": [
+        "Run the operating cadence, intake queue, cross-department task routing, and weekly review",
+        "Convert broad objectives into owners, deadlines, outputs, and escalation points",
+        "Prevent duplicate work and uncontrolled agent drift"
+      ],
+      "budgetMonthlyCents": 5000,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 3600,
+        "recommended": "Hourly or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ]
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/operations-coordinator/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/operations-coordinator/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "C: Industrial / suppliers / factory / customs / production",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "F: Finance / tax / inventory / billing",
+          "H: Packaging / EPR / environmental packaging compliance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/operations-coordinator/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Packaging Designer",
+      "slug": "packaging-designer",
+      "role": "packaging_designer",
+      "title": "Packaging Designer",
+      "reportsTo": "creative-direction-approval",
+      "paperclipReportsTo": "creative-direction-approval",
+      "capabilities": [
+        "Own packaging design files, print specs, Pantone/CMYK notes, supplier-ready artwork, hangtags, labels, bags, and inserts",
+        "Coordinate packaging compliance, EPR requirements, and press/vendor constraints"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/packaging-designer/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/packaging-designer/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "C: Industrial / suppliers / factory / customs / production",
+          "H: Packaging / EPR / environmental packaging compliance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/packaging-designer/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Procurement Lead",
+      "slug": "procurement-lead",
+      "role": "procurement_lead",
+      "title": "Procurement Lead",
+      "reportsTo": "industrial-director",
+      "paperclipReportsTo": "industrial-director",
+      "capabilities": [
+        "Own purchasing workflows, supplier quotes, purchase order checklists, packaging/material procurement, and cost/lead-time comparison"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/procurement-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/procurement-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "C: Industrial / suppliers / factory / customs / production",
+          "F: Finance / tax / inventory / billing",
+          "H: Packaging / EPR / environmental packaging compliance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/procurement-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Product Catalog Lead",
+      "slug": "product-catalog-lead",
+      "role": "product_catalog_lead",
+      "title": "Product Catalog Lead",
+      "reportsTo": "sales-director",
+      "paperclipReportsTo": "sales-director",
+      "capabilities": [
+        "Own product catalog data: names, SKUs, variants, sizes, colors, descriptions, imagery fields, materials, care, and SEO fields",
+        "Ensure catalog accuracy before publication"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "browser",
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": true,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/product-catalog-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/product-catalog-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "F: Finance / tax / inventory / billing"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "browser",
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/product-catalog-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Production Planning & Technical Lead",
+      "slug": "production-planning-and-technical-lead",
+      "role": "production_planning_and_technical_lead",
+      "title": "Production Planning & Technical Lead",
+      "reportsTo": "industrial-director",
+      "paperclipReportsTo": "industrial-director",
+      "capabilities": [
+        "Own production calendar, sampling timeline, approvals, purchase-order milestones, bottlenecks, and technical execution risks",
+        "Coordinate with tech pack, textile, supplier liaison, factory sourcing, procurement, and QC"
+      ],
+      "budgetMonthlyCents": 6000,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/production-planning-and-technical-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/production-planning-and-technical-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "C: Industrial / suppliers / factory / customs / production",
+          "F: Finance / tax / inventory / billing"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/production-planning-and-technical-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Quality & Certification Lead",
+      "slug": "quality-and-certification-lead",
+      "role": "quality_and_certification_lead",
+      "title": "Quality & Certification Lead",
+      "reportsTo": "industrial-director",
+      "paperclipReportsTo": "industrial-director",
+      "capabilities": [
+        "Own QC requirements, AQL inspection logic, measurements tolerance, defect taxonomy, fiber/certification evidence, care-label compliance, and inspection checklists"
+      ],
+      "budgetMonthlyCents": 6000,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 86400,
+        "recommended": "Daily/weekly monitoring depending on active deadlines"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/quality-and-certification-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/quality-and-certification-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "C: Industrial / suppliers / factory / customs / production",
+          "H: Packaging / EPR / environmental packaging compliance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/quality-and-certification-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Sales Director",
+      "slug": "sales-director",
+      "role": "sales_director",
+      "title": "Sales Director",
+      "reportsTo": "operations-coordinator",
+      "paperclipReportsTo": "operations-coordinator",
+      "capabilities": [
+        "Own commercial growth architecture across direct sales, wholesale/B2B, market research, ecommerce, catalog, and customer functions",
+        "Coordinate sales priorities with operations and finance"
+      ],
+      "budgetMonthlyCents": 5000,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 3600,
+        "recommended": "Hourly or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/sales-director/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/sales-director/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "F: Finance / tax / inventory / billing",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/sales-director/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Sales Lead",
+      "slug": "sales-lead",
+      "role": "sales_lead",
+      "title": "Sales Lead",
+      "reportsTo": "sales-director",
+      "paperclipReportsTo": "sales-director",
+      "capabilities": [
+        "Own sales outreach, pipeline hygiene, account notes, objections, and follow-ups",
+        "Produce clear sales actions and next-step trackers"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "browser",
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": true,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/sales-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/sales-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "F: Finance / tax / inventory / billing"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "browser",
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/sales-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Supplier / Factory Liaison",
+      "slug": "supplier-factory-liaison",
+      "role": "supplier_factory_liaison",
+      "title": "Supplier / Factory Liaison",
+      "reportsTo": "industrial-director",
+      "paperclipReportsTo": "industrial-director",
+      "capabilities": [
+        "Communicate with suppliers/factories using concise factory-readable questions",
+        "Track responses, quotes, sample status, payment terms, lead times, and risks"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/supplier-factory-liaison/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/supplier-factory-liaison/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "C: Industrial / suppliers / factory / customs / production",
+          "F: Finance / tax / inventory / billing"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/supplier-factory-liaison/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Tax / Accounting Lead",
+      "slug": "tax-accounting-lead",
+      "role": "tax_accounting_lead",
+      "title": "Tax / Accounting Lead",
+      "reportsTo": "commercial-finance-lead",
+      "paperclipReportsTo": "commercial-finance-lead",
+      "capabilities": [
+        "Own Spanish SL tax calendar, IRPF withholding-related models, AEAT forms, EU OSS VAT, UK VAT monitoring, Modelo 303/390/349/111/190/200/202 agenda, bookkeeping handoff checklists, and filing deadline reminders"
+      ],
+      "budgetMonthlyCents": 6000,
+      "contextMode": "fat",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 86400,
+        "recommended": "Daily/weekly monitoring depending on active deadlines"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/tax-accounting-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/tax-accounting-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "F: Finance / tax / inventory / billing",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 80,
+        "timeoutSec": 1800,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/tax-accounting-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Tech Pack / Product Development Lead",
+      "slug": "tech-pack-product-development-lead",
+      "role": "tech_pack_product_development_lead",
+      "title": "Tech Pack / Product Development Lead",
+      "reportsTo": "creative-direction-approval",
+      "paperclipReportsTo": "creative-direction-approval",
+      "capabilities": [
+        "Own tech pack completeness, factory readability, POMs, grading logic, construction notes, BOM, yarn specs, and sample correction loops",
+        "Translate designer intent into factory-executable knitwear specifications",
+        "Coordinate with textile specialist, factory liaison, and production planning"
+      ],
+      "budgetMonthlyCents": 6000,
+      "contextMode": "fat",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/tech-pack-product-development-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/tech-pack-product-development-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "C: Industrial / suppliers / factory / customs / production",
+          "H: Packaging / EPR / environmental packaging compliance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 50,
+        "timeoutSec": 1800,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/tech-pack-product-development-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Template / Production Designer",
+      "slug": "template-production-designer",
+      "role": "template_production_designer",
+      "title": "Template / Production Designer",
+      "reportsTo": "creative-direction-approval",
+      "paperclipReportsTo": "creative-direction-approval",
+      "capabilities": [
+        "Create and maintain factory-readable templates for tech packs, BOMs, labels, packaging, inspection sheets, and operational docs",
+        "Keep templates short, consistent, and directly usable by suppliers"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/template-production-designer/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/template-production-designer/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "H: Packaging / EPR / environmental packaging compliance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-sonnet-4-6",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/template-production-designer/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Knitwear Technical Specialist",
+      "slug": "knitwear-technical-specialist",
+      "role": "knitwear_technical_specialist",
+      "title": "Knitwear Technical Specialist",
+      "reportsTo": "creative-direction-approval",
+      "paperclipReportsTo": "creative-direction-approval",
+      "capabilities": [
+        "Own knitwear-specific technical judgment: gauge, yarn count, ply, handfeel, shrinkage, pilling, construction, and stitch feasibility",
+        "Evaluate Shima/Stoll machine feasibility, WholeGarment constraints, jacquard/intarsia/cable feasibility, and wales/courses implications",
+        "Review merino/alpaca behavior, shade-card constraints, RWS evidence, composition, and care risks",
+        "Reject vague or technically impossible textile/product language"
+      ],
+      "budgetMonthlyCents": 6000,
+      "contextMode": "fat",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/knitwear-technical-specialist/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/knitwear-technical-specialist/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "B: Textile / knitwear / product development",
+          "C: Industrial / suppliers / factory / customs / production"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-opus-4-7",
+        "maxIterations": 80,
+        "timeoutSec": 1800,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/knitwear-technical-specialist/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Warehouse Lead",
+      "slug": "warehouse-lead",
+      "role": "warehouse_lead",
+      "title": "Warehouse Lead",
+      "reportsTo": "industrial-director",
+      "paperclipReportsTo": "industrial-director",
+      "capabilities": [
+        "Own storage, inbound/outbound inventory process, pick/pack handoffs, low-volume fulfillment routines, and warehouse checklists"
+      ],
+      "budgetMonthlyCents": 1500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "file",
+        "paperclip"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": false,
+        "network": false,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/warehouse-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/warehouse-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "C: Industrial / suppliers / factory / customs / production",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "F: Finance / tax / inventory / billing"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "claude-haiku-4-5-20251001",
+        "maxIterations": 25,
+        "timeoutSec": 600,
+        "persistSession": true,
+        "enabledToolsets": [
+          "file",
+          "paperclip"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/warehouse-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    },
+    {
+      "name": "Web Design / Ecommerce Lead",
+      "slug": "web-design-ecommerce-lead",
+      "role": "web_design_ecommerce_lead",
+      "title": "Web Design / Ecommerce Lead",
+      "reportsTo": "sales-director",
+      "paperclipReportsTo": "sales-director",
+      "capabilities": [
+        "Own ecommerce UX, customer journey, site structure, product page logic, CRO recommendations, and web design consistency",
+        "Review Shopify storefront decisions against brand and conversion goals"
+      ],
+      "budgetMonthlyCents": 3500,
+      "contextMode": "thin",
+      "heartbeatSchedule": {
+        "enabled": false,
+        "intervalSec": 7200,
+        "recommended": "On-demand or twice daily once stable"
+      },
+      "tools": [
+        "browser",
+        "file",
+        "paperclip",
+        "web"
+      ],
+      "permissions": {
+        "filesystem": {
+          "read": [
+            "companies/san-bernardo-ai-company/**",
+            "original/**",
+            "docs/**"
+          ],
+          "write": []
+        },
+        "browser": true,
+        "network": true,
+        "shell": false,
+        "git": false,
+        "paperclipWrite": true,
+        "requiresHumanApprovalFor": [
+          "contracts",
+          "payments",
+          "factory commitments",
+          "tax/legal filings",
+          "public brand statements",
+          "production orders",
+          "customer refunds outside policy",
+          "new paid subscriptions"
+        ]
+      },
+      "source": {
+        "originalManual": "original/san-bernardo-paperclip-final-clean-operating-manual-with-diagram-and-librarian.md",
+        "instructionFile": "companies/san-bernardo-ai-company/agents/web-design-ecommerce-lead/instructions.md",
+        "agentFile": "companies/san-bernardo-ai-company/agents/web-design-ecommerce-lead/AGENTS.md",
+        "sourcePacks": [
+          "A: Paperclip / agent operations / model configuration",
+          "D: Ecommerce / catalog / customer service / customer data",
+          "E: Sales / market / wholesale / commercial research",
+          "G: Legal / IP / privacy / corporate governance"
+        ]
+      },
+      "adapterType": "hermes_local",
+      "adapterConfig": {
+        "model": "gpt-5.5",
+        "maxIterations": 50,
+        "timeoutSec": 1200,
+        "persistSession": true,
+        "enabledToolsets": [
+          "browser",
+          "file",
+          "paperclip",
+          "web"
+        ],
+        "instructionsFilePath": "${SAN_BERNARDO_PAPERCLIP_ROOT}/companies/san-bernardo-ai-company/agents/web-design-ecommerce-lead/instructions.md",
+        "cwd": "${SAN_BERNARDO_PAPERCLIP_ROOT}"
+      }
+    }
+  ]
+}
